@@ -32,6 +32,24 @@ Save the original APK as `original.apk`. Run `make`. Connect phone via USB and r
 - Android SDK
 - ilasm+ildasm from CoreCLR (no, Mono versions don't work)
 
+## Running with Docker
+
+- Make sure that `original.apk` file is in the project folder
+- Build the docker image:
+```bash
+docker build -t retry-patcher .
+```
+- Run the container:
+```bash
+docker run --rm -v "$(pwd)/output:/output" -v "$(pwd)/patches:/app/patches" retry-patcher
+```
+
+## Installation
+The game won't install properly on modern Android versions. However, it can be installed with `adb`:
+```bash
+adb install --bypass-low-target-sdk-block ./output/patched.apk
+```
+
 ## Future work
 
 - A minimal binary patch to avoid a complicated toolchain
